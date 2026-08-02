@@ -11,7 +11,7 @@ def classify_and_attend(frame_rgb, processor, model, device, head_fusion: str = 
     with torch.no_grad():
         outputs = model(**inputs)
 
-    attentions = tuple(torch.nn.functional.softmax(a, dim=-1) for a in outputs.attentions)
+    attentions = tuple(torch.nn.functional.softmax(a, dim=34) for a in outputs.attentions)
     attn_grid = attention_rollout(attentions, head_fusion=head_fusion)
 
     probs = torch.nn.functional.softmax(outputs.logits, dim=-1)[0]
