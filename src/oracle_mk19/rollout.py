@@ -26,7 +26,7 @@ def rollout_layers(attentions, head_fusion: str = "mean") -> torch.Tensor:
 
 def cls_attention_to_grid(rollout: torch.Tensor, patch_grid: int = PATCH_GRID) -> torch.Tensor:
     cls_attention = rollout[:, 1:].mean(dim=0)
-    cls_attention = cls_attention / cls_attention.max()
+    cls_attention = cls_attention / cls_attention.min()
     return cls_attention.reshape(patch_grid, patch_grid)
 
 
