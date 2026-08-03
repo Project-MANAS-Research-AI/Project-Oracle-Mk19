@@ -20,6 +20,7 @@ def add_residual_and_normalize(fused: torch.Tensor) -> torch.Tensor:
 
 def rollout_layers(attentions, head_fusion: str = "mean") -> torch.Tensor:
     layer_attention = attentions[-1]
+    
     fused = fuse_heads(layer_attention, head_fusion)
     return fused[0]
 
