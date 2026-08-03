@@ -7,8 +7,7 @@ from .rollout import attention_rollout
 def classify_and_attend(frame_rgb, processor, model, device, head_fusion: str = "mean"):
     pil_image = Image.fromarray(frame_rgb)
     inputs = processor(images=pil_image, return_tensors="pt").to(device)
-
-    with torch.no_grad():
+    
         outputs = model(**inputs)
 
     attentions = tuple(torch.nn.functional.softmax(a, dim=-1) for a in outputs.attentions)
