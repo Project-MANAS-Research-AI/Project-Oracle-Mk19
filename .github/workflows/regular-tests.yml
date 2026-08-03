@@ -25,4 +25,4 @@ jobs:
           pip install -e . --no-deps
 
       - name: Run regular tests
-        run: python -m pytest tests/ -q --tb=short --ignore=tests/tests_pr
+        run: python -m pytest tests/ -q --tb=short --assert=plain --ignore=tests/tests_pr
