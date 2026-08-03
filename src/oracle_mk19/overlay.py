@@ -8,12 +8,24 @@ def resize_attention_map(attn_grid: np.ndarray, width: int, height: int) -> np.n
 
 
 def make_heatmap(attn_resized: np.ndarray, colormap: int = cv2.COLORMAP_JET) -> np.ndarray:
-    attn_uint8 = (attn_resized * 255).astype(np.uint8)
+    # BUG 3 FIX: Min-max normalize the array to stretch contrast from 0.0 to 1.0
+    val_min = attn_resized.min()
+    val_max = attn_resized.max()
+    
+    # Avoid division by zero if the array is completely flat
+    if val_max > val_min:
+        attn_norm = (attn_resized - val_min) / (val_max - val_min)
+    else:
+        attn_norm = attn_resized
+        
+    attn_uint8 = (attn_norm * 255).astype(np.uint8)
     return cv2.applyColorMap(attn_uint8, colormap)
 
 
+
 def blend_heatmap(frame: np.ndarray, heatmap: np.ndarray, alpha: float = 0.5) -> np.ndarray:
-    return cv2.addWeighted(frame, alpha, heatmap, 1 - alpha, 0)
+    # BUG 4 FIX: Swap the alpha weights. Frame gets (1-alpha), Heatmap gets (alpha)
+    return cv2.addWeighted(frame, 1 - alpha, heatmap, alpha, 0)
 
 
 def draw_label_banner(
