@@ -3,6 +3,7 @@ import torch
 from .config import PATCH_GRID
 
 
+
 def fuse_heads(layer_attention: torch.Tensor, head_fusion: str = "mean") -> torch.Tensor:
     if head_fusion == "mean":
         return layer_attention.mean(dim=1)
